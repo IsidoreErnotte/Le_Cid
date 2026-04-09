@@ -1,0 +1,1760 @@
+<html lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Cid</title>
+<style>
+          html, body {
+            margin: 0;
+            padding: 0;
+          }
+
+          html {
+            scroll-behavior: smooth;
+          }
+
+          body {
+            font-family: Georgia, "Times New Roman", serif;
+            background: #efe8da;
+            color: #22201c;
+            line-height: 1.7;
+          }
+
+          .page-shell {
+            padding: 3rem 1.5rem 4rem 1.5rem;
+          }
+
+          .page-card {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fffdf8;
+            box-shadow: 0 12px 36px rgba(74, 58, 37, 0.10);
+            border: 1px solid #ddd2bd;
+          }
+
+          .with-sidebar {
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            gap: 2.5rem;
+            padding: 2.5rem 3rem 4rem 3rem;
+          }
+
+          .toc {
+            position: sticky;
+            top: 1rem;
+            align-self: start;
+            max-height: calc(100vh - 2rem);
+            overflow: auto;
+            padding-right: 1rem;
+            border-right: 1px solid #d8cdb9;
+          }
+
+          .toc h2 {
+            margin: 0 0 1rem 0;
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #314554;
+          }
+
+          .toc ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+          }
+
+          .toc ul ul {
+            margin-top: 0.35rem;
+            margin-left: 0.85rem;
+            padding-left: 0.85rem;
+            border-left: 1px solid #e0d5c2;
+          }
+
+          .toc li {
+            margin: 0.35rem 0;
+          }
+
+          .toc a {
+            text-decoration: none;
+            color: #314554;
+          }
+
+          .toc a:hover {
+            text-decoration: underline;
+          }
+
+          .main-column {
+            min-width: 0;
+          }
+
+          .document-header {
+            border-bottom: 1px solid #d8cdb9;
+            margin-bottom: 2.2rem;
+            padding-bottom: 1rem;
+          }
+
+          .document-header h1 {
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            font-size: 2rem;
+            margin: 0 0 0.5rem 0;
+            color: #314554;
+            letter-spacing: 0.01em;
+          }
+
+          .source {
+            margin: 0;
+            color: #74695e;
+            font-size: 0.96rem;
+          }
+
+          .tei-text {
+            font-size: 1.08rem;
+          }
+
+          p, .ab {
+            margin: 0 0 1em 0;
+            text-align: justify;
+          }
+
+          .div {
+            margin-bottom: 1.3rem;
+            scroll-margin-top: 1rem;
+          }
+
+          h2 {
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            font-size: 1.35rem;
+            margin-top: 2.2rem;
+            margin-bottom: 1rem;
+            color: #314554;
+          }
+
+          .div-head {
+            scroll-margin-top: 1rem;
+          }
+
+          .pb {
+            margin: 2.3rem 0 1.4rem 0;
+            padding-top: 0.7rem;
+            border-top: 1px solid #bcae95;
+            color: #7a6d5c;
+            text-align: center;
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+          }
+
+          .title-page {
+            margin: 2.5rem 0 3rem 0;
+            padding: 4rem 2rem;
+            background: #f6f0e3;
+            border: 1px solid #d9ccb4;
+            text-align: center;
+          }
+
+          .title-page-text {
+            text-align: center;
+            font-size: 1.6rem;
+            line-height: 2;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin: 0;
+          }
+
+          .note {
+            margin: 1rem 0;
+            padding: 0.85rem 1rem;
+            background: #f2ebde;
+            border-left: 4px solid #b7a58a;
+            font-size: 0.95rem;
+            color: #4e473f;
+          }
+
+          .sp {
+            margin-bottom: 0.7rem;
+          }
+
+          .speaker {
+            display: block;
+            margin: 1.2em 0 0.2em 0;
+            font-variant: small-caps;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            text-align: left;
+          }
+
+          .sp .speaker + p,
+          .sp .speaker + .ab,
+          .sp .speaker + div,
+          .sp .speaker + section {
+            margin-top: 0.15rem;
+          }
+
+          .stage {
+            font-style: italic;
+            margin: 0.4rem 0 0.8rem 0;
+          }
+
+          .lg {
+            margin: 0 0 1em 0;
+          }
+
+          .l {
+            margin: 0;
+            text-align: left;
+          }
+
+          .add {
+            color: #0b6e4f;
+            font-weight: 500;
+          }
+
+          .del {
+            color: #9f2d2d;
+            text-decoration: line-through;
+          }
+
+          .hi {
+            font-style: italic;
+          }
+
+          .choice {
+            display: inline;
+          }
+
+          .tei-text ul {
+            margin: 0.5rem 0 1rem 1.4rem;
+          }
+
+          .tei-text li {
+            margin-bottom: 0.4rem;
+          }
+
+          @media (max-width: 900px) {
+            .with-sidebar {
+              grid-template-columns: 1fr;
+              padding: 1.5rem 1.5rem 2.5rem 1.8rem;
+            }
+
+            .toc {
+              position: static;
+              max-height: none;
+              border-right: none;
+              border-bottom: 1px solid #d8cdb9;
+              padding-right: 0;
+              padding-bottom: 1rem;
+              margin-bottom: 1.5rem;
+            }
+
+            .title-page {
+              padding: 2.5rem 1rem;
+            }
+
+            .title-page-text {
+              font-size: 1.25rem;
+              letter-spacing: 0.08em;
+            }
+          }
+        </style>
+</head>
+<body><main class="page-shell"><div class="page-card with-sidebar">
+<aside class="toc"><h2>Sommaire</h2>
+<ul>
+<li>
+<a href="#div-id1">LE CID</a><ul><li><a href="#div-id2">TRAGICOMEDIE</a></li></ul>
+</li>
+<li>
+<a href="#div-id3">ACTE I</a><ul>
+<li><a href="#div-id4">SCENE PREMIERE. LE COMTE, ELVIRE.</a></li>
+<li><a href="#div-id5">SCENE SECONDE CHIMENE, ELVIRE.</a></li>
+<li><a href="#div-id6">SCENE TROISIESME. L’INFANTE, LEONOR, LE PAGE </a></li>
+<li><a href="#div-id7">SCENE QUATRIESME. LE COMTE, D. DIEGUE. </a></li>
+<li><a href="#div-id8">SCENE CINQUIESME. </a></li>
+<li><a href="#div-id9">SCENE SIXIESME. D. DIEGUE, D. RODRIGVE. </a></li>
+<li><a href="#div-id10">SCENE SEPTIESME. </a></li>
+</ul>
+</li>
+<li><a href="#div-id11"> FIN DU PREMIER ACTE, </a></li>
+<li>
+<a href="#div-id12">ACTE II</a><ul>
+<li><a href="#div-id13">SCENE PREMIERE. D. ARIAS, LE COMTE, </a></li>
+<li><a href="#div-id14">SCENE SECONDE LE COMTE, D. RODRIGUE. </a></li>
+<li><a href="#div-id15">SCENE TROISIESME. L’INFANTE, CHIMENE,  LEONOR. </a></li>
+<li><a href="#div-id16">SCENE QUATRIESME. L’INFANTE, CHIMENE, LEONOR, LE PAGE.</a></li>
+<li><a href="#div-id17">SCENE CINQUIESME. L’INFANTE LEONOR.</a></li>
+<li><a href="#div-id18">SIXIESME LE ROY, D. ARIAS, D. SANCHE, D. ALONSE.</a></li>
+<li><a href="#div-id19">SCENE SEPTIESME LE ROY, D. DIEGUE, CHIMENE, D. SANCHE, D. ARIAS, D. ALONSE.</a></li>
+</ul>
+</li>
+<li><a href="#div-id20">FIN DU SECOND ACTE.</a></li>
+<li>
+<a href="#div-id21">ACTE III</a><ul>
+<li><a href="#div-id22">SCENE PREMIERE. D. RODRIGUE, ELVIRE.</a></li>
+<li><a href="#div-id23">SCENE SECONDE D. SANCHE, CHIMENE, ELVIRE,</a></li>
+</ul>
+</li>
+</ul></aside><div class="main-column">
+<header class="document-header"><h1>Le Cid</h1></header><article class="tei-text">
+      
+      <p>ACTEURS</p>
+      
+        D. FERNAND, premier Roy de Castille. 
+        D. URRAQUE, Infante de Castille. 
+        D. DIEGUE, père de D. Rodrigue. 
+        D. GOMES, Comte de Gormas pere de Chimene. 
+        D. RODRIGUE, fils de D. Diegue, &amp; Amant de Chimene,
+        D. SANCHE, amoureux de Chimene. 
+        D.ARIAS, Gentilhommes Castillans.
+        D.ALONSE.
+        CHIMENE, maistresse de D. Rodrigue, &amp; de D. Sanche.
+        LEONOR, Gouvernante de l’Infante.
+        ELVIRE, suivante de Chimene. un Page de l’Infante.
+        Le page
+        
+      
+      <p>La Scene est à Seuille.</p>
+      <section class="div" id="div-id1">
+
+        <h2 class="div-head" id="head-id1">LE CID</h2>
+        <section class="div" id="div-id2">
+
+          <h2 class="div-head" id="head-id2">TRAGICOMEDIE</h2>
+        </section>
+      </section>
+      <section class="div" id="div-id3" data-type="act">
+
+        <h2 class="div-head" id="head-id3">ACTE I</h2>
+        <section class="div" id="div-id4" data-type="scene">
+          <h2 class="div-head" id="head-id4">SCENE PREMIERE. LE COMTE, ELVIRE.</h2>
+          <div class="sp">
+<div class="speaker">ELVIRE. </div>
+            <p>Entre tous ces amans dont la jeune ferveur</p>
+            <p>Adore vostre fille, &amp; brigue ma faveur</p>
+            <p>Don Rodrigue &amp; Don Sanche à l’enuy font parestre</p> 
+            <p>Le beau feu qu’en leurs coeurs ses beautez, ont fait naistre,</p>
+            <p>Ce n’est pas que Chimene escoute leurs soupirs,</p>
+            <p>Ou d’un regard propice anime leurs desirs,</p>
+            <p>Au contraire pour tous dedans l’indifference</p>
+            <p>Elle n’oste à pas un, ny donne d’esperance,</p>
+            <p>Et sans les voir d’un œeil trop sevère, ou trop doux,</p>
+            <p>C'est de vostre seul choix qu’elle attend un espoux.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Elle est dans le devoir, tous deux sont dignes d’elle,</p>
+            <p>Tous deux formez, d’un sang, noble, vaillant, fidelle, jeunes, mais qui font lire
+              aisemment dans leurs yeux</p>
+            <p>L'esclatante vertu de leurs braves ayeux.</p>
+            <p>Don Rodrigue sur tout n’a trait en son visage</p>
+            <p>Qui d’un homme de cœur ne soit la haute image,</p>
+            <p>Et sort d’une maison si féconde en guerriers,</p>
+            <p>Qu'ils y prennent naissance au milieu des lauriers.</p>
+            <p>La valeur de son père, en son temps sans pareille,</p>
+            <p>Tant qu’a duré sa force a passé pour merveille,</p>
+            <p>Ses rides sur son front ont gravé ses exploits,</p>
+            <p>Et nous disent encor ce qu’il fut autrefois:</p>
+            <p>Je me promets du fils ce que j’ay vu du père,</p>
+            <p>Et ma fille en un mot peut l’aimer &amp; me plaire.</p>
+            <p>Va l’en entretenir, mais dans cet entretien</p>
+            <p>Cache mon sentiment &amp; descouvre le sien,</p>
+            <p>Je veux qu’à mon retour nous en parlions ensemble;</p>
+            <p>L'heure a présent m’appelle au conseil qui s’assemble,</p>
+            <p>Le Roy doit à son fils choisir un Gouverneur</p>
+            <p>Ou plutost m’efleuer à ce haut rang d’honneur,</p>
+            <p>Ce que pour luy mon bras chaque jour exécute,</p>
+            <p>Me défend de penser qu’aucun me le dispute.</p>
+</div>
+        </section>
+        <section class="div" id="div-id5" data-type="scene">
+          <h2 class="div-head" id="head-id5">SCENE SECONDE CHIMENE, ELVIRE.</h2>
+          <div class="sp">
+<div class="speaker">ELVIRE</div>
+            <div class="stage">
+<div class="stage">(</div>
+<div class="stage">seule</div>
+<div class="stage">)</div>. </div>
+            <p>Quelle douce nouvelle à ces jeunes amans!</p>
+            <p>Et que tout se dispose a leurs contentemens!</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE. </div>
+            <p>Et bien, Elvire, en fin, que faut il que j’espère?</p>
+            <p>Que dois-je devenir, &amp; que ta dit mon père?</p>
+</div>
+          <div class="sp">
+<div class="speaker">ELVIRE. </div>
+            <p>Deux mots dont tous vos sens doivent estre charmez,</p>
+            <p>Il estime Rodrigue autant que vous l’aimez.</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE. </div>
+            <p>L'excez, de ce bon-heur me met en deffiance,</p>
+            <p>Puisse à de tels discours donner quelque croyance?</p>
+</div>
+          <div class="sp">
+<div class="speaker">ELVIRE. </div>
+            <p>Il passe bien plus outre, il approuve ses feux,</p>
+            <p>Et vous doit commander de respondre à ses voeux.</p>
+            <p>Jugez, après cela puis que tantost son père</p>
+            <p>Au sortir du Conseil doit proposer l’affaire,</p>
+            <p>S'il pouvait avoir lieu de mieux prendre son temps,</p>
+            <p>Et si tous vos desirs seront bien tost contents.</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE. </div>
+            <p>Il semble toutefois que mon ame troublée</p>
+            <p>Refuse cette joye, &amp; s’en trouve accablée,</p>
+            <p>Un moment donne au sort des visages divers,</p>
+            <p>Et dans ce grand bon-heur je crains un grand revers.</p>
+</div>
+          <div class="sp">
+<div class="speaker">ELVIRE. </div>
+            <p>Vous verrez, vostre crainte heureusement deceuë.</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE. </div>
+            <p>Allons, quoy qu’il en soit, en attendre l’issuë.</p>
+</div>
+        </section>
+        <section class="div" id="div-id6" data-type="scene">
+          <h2 class="div-head" id="head-id6">SCENE TROISIESME. L’INFANTE, LEONOR, LE PAGE </h2>
+          <div class="sp">
+<div class="speaker">L’INFANTE</div>
+            <div class="stage">
+<div class="stage">(au Page)</div> </div>
+            <p>A-t en trouver Chimene, &amp; luy dy de ma part</p>
+            <p>Qu'aujourd’huy pour me voir elle attend un peu tard, </p>
+            <div class="stage">Le Page r’entre</div>
+            <p>Et que mon amitié se plaint de sa paresse. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LEONOR. </div>
+            <p>Madame, chaque jour mesme desir vous presse,</p>
+            <p>Et je vous voy pensive &amp; triste chaque jour</p>
+            <p>L’informer avec soin comme va son amour. </p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE. </div>
+            <p>J'en dois bien avoir soin, je l’ay presque forcée</p>
+            <p>A recevoir les coups dont son ame est blessée,</p>
+            <p>Elle aime Don Rodrigue, &amp; le tient de ma main,</p>
+            <p>Et par moy Don Rodrigue a vaincu son desdain,</p>
+            <p>Ainsi de ces amants ayant formé les chaisnes,</p>
+            <p>Je dois prendre interest à la fin de leurs peines. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LEONOR. </div>
+            <p>Madame, toutefois parmy leurs bons succes </p>
+            <p>On vous voit un chagrin qui va jusque à l’exces.</p>
+            <p>Cet amour qui tous deux les comble d’allegresse</p>
+            <p>Fait-il de ce grand cœur la profonde tristesse?</p>
+            <p>Et ce grand interest que vous prenez pour eux</p>
+            <p>Vous rend-il mal-heureuse alors qu’ils sont heureux?</p>
+            <p>Mais je vay trop avant, &amp; deviens indiscrète. </p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE. </div>
+            <p>Ma tristesse redouble à la tenir secrète.</p>
+            <p>Escoute, escoute en fin comme j’ay combatu,</p>
+            <p>Et plaignant ma foiblesse admire ma vertu.</p>
+            <p>L’amour est un tiran qui n’espargne personne,</p>
+            <p>Ce jeune chevalier, cet amant que je donne, je l’aime. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LEONOR </div>
+            <p>Vous l’aimez! </p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE. </div>
+            <p>Mets la main sur mon cœur,</p>
+            <p>Et voy comme il se trouble au num de son vainqueur,</p>
+            <p>Comme il le recognoist.. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LEONOR. </div>
+            <p>Pardonnez moy, Madame, </p>
+            <p>Si je sors du respect pour blasmer cette flame.</p>
+            <p>Choisir pour vostre amant un simple Chevalier! </p>
+            <p>Une grande Princesse à ce point s’oublier!</p>
+            <p>Et que dira le Roy? que dira la Castille?</p>
+            <p>Vous souvenez vous bien de qui vous estes fille? </p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE. </div>
+            <p>Ouy, ouy, je m’en souviens, &amp; j’espandray mon sang</p>
+            <p>Plustost que de rien faire indigne de mon rang.</p>
+            <p>Je te respondrois bien que dans les belles ames</p>
+            <p>Le seul mérite a droit de produire des flames,</p>
+            <p>Et si ma paßion cherchoit à s’excuser,</p>
+            <p>Mille exemples fameux pourroient l’authoriser:</p>
+            <p>Mais je n’en veux point suivre où ma gloire s’engage</p>
+            <p>Si j’ay beaucoup d’amour, j’ay bien plus de courage,</p>
+            <p>Un noble orgueil m’apprend qu’estant fille de Roy</p>
+            <p>Tout autre qu’un Monarque est indigne de moy.</p>
+            <p>Quand je vis que mon cœur ne se pouvoit defendre,</p>
+            <p>Moy-mesme je donnay ce que je n’osois prendre,</p>
+            <p>Je mis au lieu de moy Chimene en ses liens,</p>
+            <p>Et j’allumay leurs feux pour esteindre les miens.</p>
+            <p>Ne t’estonne donc plus si mon ame gesnée</p>
+            <p>Avec impatience attend leur hymenée,</p>
+            <p>Tu vois que mon repos en depend aujourd’huy:</p>
+            <p>Si l’amour vit d’espoir il meurt avec luy,</p>
+            <p>C’est un feu qui s’esteint faute de nourriture,</p>
+            <p>Et malgré la rigueur de ma triste aventure</p>
+            <p>Si Chimene a jamais Rodrigue pour mary</p>
+            <p>Mon esperance est morte, &amp; mon esprit guery.</p>
+            <p>Je souffre cependant un tourment incroyable, </p>
+            <p>Jusque à cet hymen Rodrigue m’est aimable,</p>
+            <p>Je travaille à le perdre, &amp; le perds à regret,</p>
+            <p>Et de là prend son cours mon desplaisir secret.</p>
+            <p>Je suis au desespoir que l’amour me contraigne</p>
+            <p>A pousser des soupirs pour ce que je dedaigne,</p>
+            <p>Je sens en deux partis mon esprit divisé,</p>
+            <p>Si mon courage est haut, mon cœur est embrasé:</p>
+            <p>Cet hymen m’est fatal, je le crains, &amp; souhaite,</p>
+            <p>Je ne m’en promets rien qu’une joye imparfaite,</p>
+            <p>Ma gloire &amp; mon amour ont tous deux tant d’appas,</p>
+            <p>Que je meurs s’il s’achève, &amp; ne s’achève pas. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LEONOR. </div>
+            <p>Madame, après cela je n’ay rien à vous dire,</p>
+            <p>Sinon que de vos maux avec vous je souspire:</p>
+            <p>Je vous blasmois tantost, je vous plains à présent.</p>
+            <p>Mais puisque dans un mal si doux &amp; si cuisant </p>
+            <p>Vostre vertu combat &amp; son charme &amp; sa force,</p>
+            <p>En repousse l’assaut, en rejette l’amorce,</p>
+            <p>Elle rendra le calme à vos esprits flottants.</p>
+            <p>Esperez donc tout d’elle, &amp; du secours du temps,</p>
+            <p>Esperez tout du Ciel, il a trop de justice </p>
+            <p>Pour souffrir la vertu si long temps au supplice. </p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE. </div>
+            <p>Ma plus douce espérance est de perdre l’espoir. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE PAGE. </div>
+            <p>Par vos commandements Chimene vous vient voir. </p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE. </div>
+            <p>Allez l’entretenir en cette gallerie. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LEONOR. </div>
+            <p>Voulez-vous demeurer dedans la resverie? </p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE. </div>
+            <p>Non, je veux seulement, malgré mon desplaisir,</p>
+            <p>Remettre mon visage un peu plus à loisir,</p>
+            <p>Je vous suy. Juste Ciel, d’où j’attends mon remède,</p>
+            <p>Mets en fin quelque borne au mal qui me possède,</p>
+            <p>Asseure mon repos, asseure mon honneur,</p>
+            <p>Dans le bon-heur d’autruy je cherche mon bon-heur,</p>
+            <p>Cet hymenée à trois également importe,</p>
+            <p>Rends son effet plus prompt, ou mon ame plus forte,</p>
+            <p>D'un lien conjugal joindre ces deux amans</p>
+            <p>C'est briser tous mes fers, &amp; finir mes tourmens.</p>
+            <p>Mais je tarde un peu trop, allons trouver Chimene, </p>
+            <p>Et par son entretien soulager nostre peine.</p>
+</div>
+        </section>
+        <section class="div" id="div-id7" data-type="scene">
+          <h2 class="div-head" id="head-id7">SCENE QUATRIESME. LE COMTE, D. DIEGUE. </h2>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Enfin vous l’emportez, &amp; la faveur du Roy</p>
+            <p>Vous eslève en un rang qui n’estoit deu qu’à moy,</p>
+            <p>Il vous fait Gouverneur du Prince de Castille. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>Cette marque d’honneur qu’il met dans ma famille</p>
+            <p>Monstre à tous qu’il est juste, &amp; fait cognestre assez</p>
+            <p>Qu'il sait récompenser les services passez. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Pour grands que soient les Rois, ils sont ce que nous sommes,</p>
+            <p>Ils peuvent se tromper comme les autres hommes,</p>
+            <p>Et ce choix sert de preuve à tous les Courtisans</p>
+            <p>Qu’ils savent mal payer les services presens. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>Ne parlons plus d’un choix dont vostre esprit s’irrite,</p>
+            <p>La faveur l’a peu faire autant que le mérite,</p>
+            <p>Vous choisissant peut-estre on eust peu mieux choisir,</p>
+            <p>Mais le Roy m’a trouvé plus propre à son désir. </p>
+            <p>A l’honneur qu’il m’a fait adjoustez-en un autre, </p>
+            <p>Joignons d’un sacré nœud ma maison à la vostre, </p>
+            <p>Rodrigue aime Chimene, &amp; ce digne sujet </p>
+            <p>De ses affections est le plus cher objet: </p>
+            <p>Consentez-y, Monsieur, &amp; l’acceptez pour gendre. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>A de plus hauts partis Rodrigue doit prétendre, </p>
+            <p>Et le nouvel esclat de vostre dignité </p>
+            <p>Luy doit bien mettre au cœur une autre vanité. </p>
+            <p>Exercez la, Monsieur, &amp; gouvernez le Prince, </p>
+            <p>Monstrez-luy comme il faut regir une province, </p>
+            <p>Faire trembler par tout les peuples sous sa loy, </p>
+            <p>Remplir les bons d’amour, &amp; les méchans d’effroy Joignez à ces vertus celles
+              d’un Capitaine, Monstrez- luy comme il faut s’endurcir à la peine, </p>
+            <p>Dans le mestier de Mars se rendre sans égal, </p>
+            <p>Passer les jours entiers &amp; les nuits à cheval, </p>
+            <p>Reposer tout armé, forcer une muraille, </p>
+            <p>Et ne devoir qu’à soy le gain d’une bataille.</p>
+            <p>Instruisez-le d’exemple, &amp; vous ressouvenez</p>
+            <p>Qu'il faut faire à ses yeux ce que vous enseignez. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>Pour s’instruire d’exemple, en despit de l’enuie,</p>
+            <p>Il lira seulement l’histoire de ma vie:</p>
+            <p>Là dans un long tissu de belles actions</p>
+            <p>Il verra comme il faut dompter des nations,</p>
+            <p>Attaquer une place, ordonner une armée,</p>
+            <p>Et sur de grands exploits bastir sa renommée. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Les exemples vivans ont bien plus de pouvoir,</p>
+            <p>Un Prince dans un liure aprend mal son devoir;</p>
+            <p>Et qu’a fait aprés tout ce grand nombre d’années</p>
+            <p>Que ne puisse égaler une de mes journées? </p>
+            <p>Si vous fustes vaillant, je le suis aujourd’huy,</p>
+            <p>Et ce bras du Royaume est le plus ferme appuy;</p>
+            <p>Grenade, &amp; l’Arragon tremblent quand ce fer brille,</p>
+            <p>Mon nom sert de rempart à toute la Castille,</p>
+            <p>Sans moy vous passeriez bien-tost sous d’autres loix,</p>
+            <p>Et si vous ne m’aviez, vous n’auriez plus de Rois.</p>
+            <p>Chaque jour, chaque instant, entasse pour ma gloire</p>
+            <p>Laurier dessus laurier, victoire sur victoire:</p>
+            <p>Le Prince, pour essay de générosité,</p>
+            <p>Gaigneroit des combats marchant à mon costé,</p>
+            <p>Loin des froides leçons qu’à mon bras on préfère, </p>
+            <p>Il la prendroit à vaïncre en me regardant faire. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>Vous me parlez en vain de ce que je cognoy,</p>
+            <p>Je vous ay veu combatre &amp; commander sous moy:</p>
+            <p>Quand l’aage dans mes nerfs a fait couler sa glace</p>
+            <p>Vostre rare valeur a bien remply ma place,</p>
+            <p>En fin pour espargner les discours superflus</p>
+            <p>Vous estes aujourd’huy ce qu’autrefoit je fus.</p>
+            <p>Vous voyez toutefois qu’en cette concurrence</p>
+            <p>Un Monarque entre nous met de la différence. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Ce que je méritois, vous l’avez emporté. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>Qui l’a gaigné sur vous, l’avoit mieux mérité </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Qui peut mieux l’exercer, en est bien le plus digne.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>En estre refusé n’en est pas un bon signe. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Vous l’avez eu par brigue estant vieux Courtisan. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>L’esclat de mes hauts faits fut mon seul partisan.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Parlons en mieux, le Roy fait honneur à vostre aage</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>Le Roy, quand il en fait, le mesure au courage. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Et par là cet honneur n’estoit deu qu’a mon bras. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>Qui n’a peu l’obtenir, ne le meritoit pas. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Ne le meritoit pas! moy?  .</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>Vous. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Ton impudence,</p>
+            <p>Temeraire vieillard, aura sa recompense.</p>
+            <div class="stage">Il luy donne un souffler</div>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>Achève, &amp; prens ma vie apres un tel affront,</p>
+            <p>Le premier dont ma race ait veu rougir son front.</p>
+            <div class="stage">Ils mettent l’espée à la main. </div>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Et que penses-tu faire avec tant de foiblesse? </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>O Dieu! ma force usée à ce besoin me laisse. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Ton espée est à moy, mais tu serois trop vain</p>
+            <p>Si ce honteux trophée avoit chargé ma main. </p>
+            <p>Adieu, fay lire au Prince, en despit de l’enuie,</p>
+            <p>Pour son instruction l’histoire de ta vie,</p>
+            <p>D'un insolent discours ce juste chastiment</p>
+            <p>Ne luy servira pas d’un petit ornement.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>Espargnes-tu mon sang? </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Mon ame est satisfaite,</p>
+            <p>Et mes yeux à ma main reprochent ta deffaite.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>Tu dédaignes ma vie! </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>En arrester le cours</p>
+            <p>Ne seroit que haster la Parque de trois jours. </p>
+</div>
+        </section>
+        <section class="div" id="div-id8" data-type="scene">
+          <h2 class="div-head" id="head-id8">SCENE CINQUIESME. </h2>
+          <div class="sp">
+<div class="speaker">D. DIEGUE </div>
+            <div class="stage">(seul) </div>
+            <p>Ô Rage, ô desespoir! ô vieillesse ennemie!</p>
+            <p>N’ay-ie donc tant vescu que pour cette infamie?</p>
+            <p>Et ne suis-je blanchy dans les travaux guerriers</p>
+            <p>Que pour voir en un jour flestrir tant de lauriers?</p>
+            <p>Mon bras qu’avec respect toute l’Espagne admire,</p>
+            <p>Mon bras qui tant de fois a sauve cet Empire,</p>
+            <p>Tant de fois affermy le Trosne de son Roy,</p>
+            <p>Trahit donc ma querelle, &amp; ne fait rien pour moy?</p>
+            <p>O cruel souvenir de ma gloire passée!</p>
+            <p>Œuvre de tant de jours en un jour effacée!</p>
+            <p>Nouvelle dignité fatale à mon bon-heur,</p>
+            <p>Précipice eslevé d’où tombe mon honneur,</p>
+            <p>Faut-il de vostre esclat voir triompher le Comte,</p>
+            <p>Et mourir sans vengeance, ou vivre dans la honte?</p>
+            <p>Comte, sois de mon Prince à présent Gouverneur,</p>
+            <p>Ce haut rang n’admet point un homme sans honneur,</p>
+            <p>Et ton jaloux orgueil par cet affront insigne</p>
+            <p>Malgre le choix du Roy m’en a sceu rendre indigne.</p>
+            <p>Et toy de mes exploicts glorieux instrument,</p>
+            <p>Mais d’un corps tout de glace inutile ornement,</p>
+            <p>Fer, jadis tant à craindre, &amp; qui dans cette offence</p>
+            <p>M’as servy de parade, &amp; non pas de défense,</p>
+            <p>Va, quitte désormais le dernier des humains, </p>
+            <p>Passe pour me vanger en de meilleures mains;</p>
+            <p>Si Rodrigue est mon fils, il faut que l’amour cède,</p>
+            <p>Et qu’une ardeur plus haute à ses flames succède,</p>
+            <p>Mon honneur est le sien, &amp; le mortel affront</p>
+            <p>Qui tombe sur mon chef rejaillit sur son front. </p>
+</div>
+        </section>
+        <section class="div" id="div-id9" data-type="scene">
+          <h2 class="div-head" id="head-id9">SCENE SIXIESME. D. DIEGUE, D. RODRIGVE. </h2>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>Rodrigue, as-tu du cœur? </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE. </div>
+            <p>Tout autre que mon père</p>
+            <p>L’esprouveroit sur l’heure.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>Agréable colère, </p>
+            <p>Digne ressentiment à ma douleur bien doux!</p>
+            <p>Je recognoy mon sang à ce noble couroux,</p>
+            <p>Ma jeunesse revit en cette ardeur si prompte,</p>
+            <p>Vien mon sits, vien mon sang, vien réparer ma bonté.</p>
+            <p>Vien me vanger. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE. </div>
+            <p>Dequoy? </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>D’un affront si cruel </p>
+            <p>Qu'à l’honneur de tour deux il porte un coup mortel,</p>
+            <p>D'un souflet. L’insolent en eust perdu la vie,</p>
+            <p>Mais mon aage a trompé ma généreuse enuie,</p>
+            <p>Et ce fer que mon bras ne peut plus soustenir</p>
+            <p>Je le remets au tien pour vanger &amp; punir.</p>
+            <p>Ce n’est que dans le sang qu’on lave un tel outrage,</p>
+            <p>Meurs, ou tue. Au surplus, pour ne te point fatter,</p>
+            <p>Je te donne à combatre un homme à redouter,</p>
+            <p>Je l’ay veu tout sanglant au milieu des batailles</p>
+            <p>Se faire un beau rempart de mille funérailles. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE. </div>
+            <p>Son nom, c’est perdre temps én propos superflus.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>Donc pour te dire encor quelque chose de plus,</p>
+            <p>Plus que brave soldat, plus que grand Capitaine, C’est </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE. </div>
+            <p>De grâce achevez. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>Le pere de Chimene. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE. </div>
+            <p>Le</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE. </div>
+            <p>Ne replique point, je cognoy ton amour,</p>
+            <p>Mais qui peut vivre infame est indigne du jour,</p>
+            <p>Plus l’offenseur est cher, &amp; plus grande est l’offense:</p>
+            <p>En fin tu sçais l’affront, &amp; tu tiens la vangeance,</p>
+            <p>Je ne te dis plus rien, vange moy, vange toy,</p>
+            <p>Monstre toy digne fils d’un tel père que moy;</p>
+            <p>Accablé des mal-heurs où le destin me range</p>
+            <p>Je m’en vay les pleurer, va, cours, vole, &amp; nous vange. </p>
+</div>
+        </section>
+        <section class="div" id="div-id10" data-type="scene">
+          <h2 class="div-head" id="head-id10">SCENE SEPTIESME. </h2>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE </div>
+            <div class="stage">(seul) </div>
+            <p>Percé jusques au fonds du cœur d’une atteinte impréveuë außi bien
+              que mortelle,</p>
+            <p>Miserable vangeur d’une juste querelle,</p>
+            <p>Et malheureux objet d’une injuste rigueur,</p>
+            <p>Je demeure immobile, &amp; mon ame abbatuë</p>
+            <p>Cède au coup qui me tuë.</p>
+            <p>Si près de voir mon feu récompensé,</p>
+            <p>O Dieu! l’estrange peine!</p>
+            <p>En cet affront mon père est l’offensé,</p>
+            <p>Et l’offenseur le père de Chimene.</p>
+            <p>Que je sens de rudes combats!</p>
+            <p>Contre mon propre honneur mon amour s’interesse,</p>
+            <p>Il faut vanger un père, &amp; perdre une maistresse,</p>
+            <p>L’un eschauffe mon cœur, l’autre retient mon bras,</p>
+            <p>Réduit au triste choix ou de trahir ma flame,</p>
+            <p>Des deux costez mon mal est infiny.</p>
+            <p>Ou de vivre en infame,</p>
+            <p>Faut-il laisser un affront impuny? </p>
+            <p>O Dieu! l’estrange peine!</p>
+            <p>Faut-il punir le père de Chimene?</p>
+            <p>Père, maistresse, honneur, amour,</p>
+            <p>Illustre tyrannie, adorable contrainte,</p>
+            <p>Par qui de ma raison la lumière est esteinte,</p>
+            <p>A mon aveuglement rendez un peu de jour.</p>
+            <p>Cher &amp; cruel espoir d’une ame généreuse</p>
+            <p>Noble ennemy de mon plus grand bon- heur</p>
+            <p>Mais ensemble amoureuse,</p>
+            <p>M'es-tu donné pour vanger mon honneur?</p>
+            <p>Qui fais toute ma peine,</p>
+            <p>Mes-tu donne pour perdre ma Chimene?</p>
+            <p>Je dois à ma maistresse aussi bien qu’à mon père,</p>
+            <p>Il vaut mieux courir au trépas,</p>
+            <p>Qui vange cet affront irrite sa colère,</p>
+            <p>Et qui peut le souffrir, ne la merite pas.</p>
+            <p>Preuenons la douleur d’avoir failly contre elle</p>
+            <p>Qui nous seroit mortelle:</p>
+            <p>Tout m’est fatal, rien ne me peut guerir,</p>
+            <p>Ny soulager ma peine,</p>
+            <p>Allons mon ame, &amp; puis qu’il faut mourir, </p>
+            <p>Mourons du moins sans offenser Chimene.</p>
+            <p>Mourir sans tirer ma raison</p>
+            <p>Rechercher un trespas si mortel à ma gloire!</p>
+            <p>Endurer que l’Espagne impute à ma mémoire</p>
+            <p>D’avoir mal soustenu l’honneur de ma maison</p>
+            <p>Respecter un amour dont mon ame égarée</p>
+            <p>Voit la perte asseurée!</p>
+            <p>N'escoutons plus ce penser suborneur </p>
+            <p>Qui ne sert qu’à ma peine,</p>
+            <p>Allons, mon bras, du moins sauvons l’honneur,</p>
+            <p>Puisqu’aussi bien il faut perdre Chimene.</p>
+            <p>Ouy, mon esprit s’estoit deçeu,</p>
+            <p>Dois-je pas à mon père autant qu’à ma maistresse?</p>
+            <p>Que je meure au combat, ou meure de tristesse,</p>
+            <p>Je rendray mon sang pur comme je l’ay reçeu.</p>
+            <p>Je m’accuse desja de trop de négligence,</p>
+            <p>Courons à la vengeance,</p>
+            <p>Et tous honteux d’avoir tant balancé, </p>
+            <p>Ne soyons plus en peine </p>
+            <p>(Puisque aujourd’huy mon père est l’offensé)</p>
+            <p>Si l’offenseur est père de Chimene.</p>
+</div>
+        </section>
+      </section>
+      <section class="div" id="div-id11" data-type="act">
+
+        <h2 class="div-head" id="head-id11"> FIN DU PREMIER ACTE, </h2>
+      </section>
+      <section class="div" id="div-id12" data-type="act">
+
+        <h2 class="div-head" id="head-id12">ACTE II</h2>
+        <section class="div" id="div-id13" data-type="scene">
+          <h2 class="div-head" id="head-id13">SCENE PREMIERE. D. ARIAS, LE COMTE, </h2>
+          <div class="sp">
+<div class="speaker">LE COMTE.</div>
+            <p>Je l’advouë entre nous, quand je luy fis l’affront</p>
+            <p>J’eus le sang un peu chaud, &amp; le bras un peu prompt,</p>
+            <p>Mais puisque c’en est fait, le coup est sans remède. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. ARIAS. </div>
+            <p>Qu’aux volontez du Roy ce grand courage cède,</p>
+            <p>Il y prend grande part, &amp; son cœur irrité</p>
+            <p>Agira contre vous de pleine authorité.</p>
+            <p>Aussi vous n’avez point de valable défense,</p>
+            <p>Le rang de l’offencé, la grandeur de l’offence,</p>
+            <p>Demandent des devoirs &amp; des submissions</p>
+            <p>Qui passent le commun des satisfactions. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Qu'il prenne donc ma vie, elle est en sa puissance. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. ARIAS. </div>
+            <p>Un peu moins de transport, &amp; plus d’obéissance,</p>
+            <p>D’un Prince qui vous aime appaisez le couroux,</p>
+            <p>Il a dit, je le veux, désobéïrez-vous? </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Monsieur, pour conserver ma gloire &amp; mon estime</p>
+            <p>Désobéir un peu n’est pas un si grand crime:</p>
+            <p>Et quelque grand qu’il fust, mes services presens</p>
+            <p>Pour le faire abolir sont plus que suffisans. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. ARIAS. </div>
+            <p>Quoy qu’on fasse d’illustre &amp; de considérable</p>
+            <p>Jamais à son sujet un Roy n’est redevable:</p>
+            <p>Vous vous flatez beaucoup, &amp; vous devez sçavoir</p>
+            <p>Que qui sert bien son Roy ne fait que son devoir,</p>
+            <p>Vous vous perdrez, Monsieur, sur cette confiance. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Je ne vous en croiray qu’après l’expérience. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. ARIAS. </div>
+            <p>Vous devez redouter la puissance d’un Roy. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Un jour seul ne pert pas un homme tel que moy.</p>
+            <p>Que toute sa grandeur s’arme pour mon supplice,</p>
+            <p>Tout l’Estat perira plustost que je perisse.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. ARIAS.</div>
+            <p>Quoy? vous craignez si peu le pouvoir souverain?</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>D’un sceptre qui sans moy tomberoit de sa main?</p>
+            <p>Il a trop d’interest luy-mesme en ma personne,</p>
+            <p>Et ma teste en tombant feroit choir sa couronne. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. ARIAS. </div>
+            <p>Souffrez que la raison remette vos esprits,</p>
+            <p>Prenez un bon conseil. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Le conseil en est pris.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. ARIAS. </div>
+            <p>Que luy diray-je en fin? Je luy dois rendre conte. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Que je ne puis du tout consentir à ma honte. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. ARIAS. </div>
+            <p>Mais songez que les Rois veulent estre absolus. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Le sort en est jetté, Monsieur, n’en parlons plus. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. ARIAS. </div>
+            <p>Adieu donc, puisqu’en vain je tasche à vous résoudre,</p>
+            <p>Tout couvert de lauriers, craignez encor la foudre. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Je l’attendray sans peur. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. ARIAS. </div>
+            <p>Mais non pas sans effet. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Nous verrons donc par là Don Diegue satisfait. </p>
+            <div class="stage">D. Arias r’entre.</div>
+            <p>Je m’estonne fort peu de menaces pareilles,</p>
+            <p>Dans les plus grands perils je fais plus de merveilles,</p>
+            <p>Et quand l’honneur y va, les plus cruels trespas</p>
+            <p>Presentez à mes yeux ne m’esbranlervient pas. </p>
+</div>
+        </section>
+        <section class="div" id="div-id14" data-type="scene">
+          <h2 class="div-head" id="head-id14">SCENE SECONDE LE COMTE, D. RODRIGUE. </h2>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE. </div>
+            <p>A moy, Comte, deux mots. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Parle. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE. </div>
+            <p>Oste moy d’un doute.</p>
+            <p>Cognois-tu bien Don Diegue?</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Ouy</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE. </div>
+            <p>Parlons bas, escoute.</p>
+            <p>Sçais-tu que ce vieillard fut la mesme vertu,</p>
+            <p>La vaillance, &amp; l’honneur de son temps? le sçais-tu </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Peut-estre. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE. </div>
+            <p>Cette ardeur que dans les yeux je porte,</p>
+            <p>Sçais-tu que c’est son sang? le sçais-tu? </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Que m’importe? </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE. </div>
+            <p>A quatre pas d’icy je te le fais sçavoir. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Jeune présomptueux. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE.</div>
+            <p>Parle sans témouvoir,</p>
+            <p>Je suis jeune, il est vray, mais aux ames bien nées</p>
+            <p>La valeur n’attend pas le nombre des années. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Mais t’attaquer à moy! qui t’a rendu si vain,</p>
+            <p>Toy qu’on n’a jamais veu les armes à la main? </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE. </div>
+            <p>Mes pareils à deux fois ne se font point cognestre,</p>
+            <p>Et pour leurs coups d’essay veulent des coups de maistre. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Sçais-tu bien qui je suis? </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE. </div>
+            <p>Ouy, tout autre que moy</p>
+            <p>Au seul bruit de ton nom pourroit trembler d’effroy,</p>
+            <p>Mille &amp; mille lauriers dont ta teste est couverte</p>
+            <p>Semblent porter escrit le destin de ma perte,</p>
+            <p>J'attaque en téméraire un bras tousjours vainqueur,</p>
+            <p>Mais j’auray trop de force ayant assez de cœur,</p>
+            <p>A qui vange son père il n’est rien impossible,</p>
+            <p>Ton bras est invaincu, mais non pas invincible. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Ce grand cœur qui paroist aux discours que tu tiens</p>
+            <p>Par tes yeux chaque jour se descouvroit aux miens,</p>
+            <p>Et croyant voir en toy l’honneur de la Castille,</p>
+            <p>Mon ame avec plaisir te destinoit ma fille.</p>
+            <p>Je sçay ta passion, &amp; suis ravy de voir</p>
+            <p>Que tous ses mouvemens cèdent à ton devoir,</p>
+            <p>Qu'ils n’ont point affoibly cette ardeur magnanime,</p>
+            <p>Que ta haute vertu respond à mon estime,</p>
+            <p>Et que voulant pour gendre un chevalier parfait</p>
+            <p>Je ne me trompois point au choix que j’avois fait.</p>
+            <p>Mais je sens que pour toy ma pitié s’interesse,</p>
+            <p>J'admire ton courage, &amp; je plains ta jeunesse,</p>
+            <p>Ne cherche point à faire un coup d’essay fatal,</p>
+            <p>Dispense ma valeur d’un combat inégal,</p>
+            <p>Trop peu d’honneur pour moy suivroit cette victoire,</p>
+            <p>A vaincre sans péril on triomphe sans gloire,</p>
+            <p>On te croiroit tousjours abatu sans effort,</p>
+            <p>Et j’aurois seulement le regret de ta mort. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE. </div>
+            <p>D’une indigne pitié ton audace est suivie.</p>
+            <p>Qui m’ose oster l’honneur craint de m’oster la vie.  </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Retire toy d’icy. </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE.</div>
+            <p> Marchons sans discourir. </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Es-tu si las de vivre? </p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE.</div>
+            <p> As-tu peur de mourir? </p>
+</div>
+          <div class="sp">
+<div class="speaker">LE COMTE. </div>
+            <p>Vien, tu fais ton devoir, &amp; le fils dégénéré</p>
+            <p>Qui survit un moment à l’honneur de son père.</p>
+</div>
+        </section>
+        <section class="div" id="div-id15" data-type="scene">
+          <h2 class="div-head" id="head-id15">SCENE TROISIESME. L’INFANTE, CHIMENE,  LEONOR. </h2>
+          <div class="sp">
+<div class="speaker">L’INFANTE. </div>
+            <p>Appaise, ma Chimene, appaise ta douleur,</p>
+            <p>Fais agir ta constance en ce coup de malheur,</p>
+            <p>Tu reverras le calme après ce foible orage,</p>
+            <p>Ton bon-heur n’est couvert que d’un petit nuage,</p>
+            <p>Et tu n’as rien perdu pour le voir differer. </p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE. </div>
+            <p>Mon cœur outré d’ennuis n’ose rien esperer,</p>
+            <p>Un orage si prompt qui trouble une bonace,</p>
+            <p>D'un naufrage certain nous porte la menace.</p>
+            <p>Je n’en sçaurois douter, je péris dans le port,</p>
+            <p>J'aimois, j’estois aimée, &amp; nos pères d’accord,</p>
+            <p>Et je vous encontois la première nouvelle</p>
+            <p>Au malheureux moment que naissoit leur querelle,</p>
+            <p>Dont le récit fatal si tost qu’on vous l’a fait</p>
+            <p>D'une si douce attente a ruine l’effet.</p>
+            <p>Maudite ambition, détestable manie,</p>
+            <p>Dont les plus généreux souffrent la tyrannie,</p>
+            <p>Impitoyable honneur, mortel à mes plaisirs,</p>
+            <p>Que tu me vas couster de pleurs &amp; de souspirs! </p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE. </div>
+            <p>Tu n’as dans leur querelle aucun sujet de craindre,</p>
+            <p>Un moment l’a fait naistre, un moment va l’esteindre</p>
+            <p>Elle a fait trop dé bruit pour ne pas s’accorder,</p>
+            <p>Puisque desja le Roy les veut accommoder,</p>
+            <p>Et de ma part mon ame à tes ennuis sensible</p>
+            <p>Pour en tarir la source, y fera l’impossible. </p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE. </div>
+            <p>Les accommodements ne font rien en ce point,</p>
+            <p>Les affronts à l’honneur ne se réparent point,</p>
+            <p>En vain on fait agir la force, ou la prudence,</p>
+            <p>Si l’on guérit le mal ce n’est qu’en apparence,</p>
+            <p>La haine que les cœurs conservent aus dedans</p>
+            <p>Nourrit des feux cachez, mais d’autant plus ardans.</p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE.</div>
+            <p>Le saint nœud qui joindra Don Rodrigue &amp; Chimene,</p>
+            <p>Des pères ennemis dissipera la haine,</p>
+            <p>Et nous verrons bien tost vostre amour le plus fort</p>
+            <p>Par un heureux Hymen estouffer ce discord. <br></p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE.</div>
+            <p>
+              <br>Je le souhaite ainsi plus que je ne l’espère; <br>Don Diegue est trop altier,
+              &amp; je cognoy mon père. <br>Je sens couler des pleurs que je veux retenir, <br>Le
+              passé me tourmente, &amp; je crains l’advenir. <br></p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE.</div>
+            <p>
+              <br>Que crains-tu? D’un vieillard l’impuissante foi¬ <br>blesse? <br></p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE.</div>
+            <p>
+              <br>Rodrigue a du courage. <br></p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE. <br>
+</div>
+            <p>Il a trop de jeunesse.</p>
+</div>
+          <div class="sp">
+<div class="speaker">
+<br>CHIMENE.</div>
+            <p>Les hommes valeureux le sont du premier coup.</p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE.</div>
+            <p>Tu ne dois pas pourtant le redouter beaucoup, <br>Il est trop
+              amoureux pour te vouloir déplaire, <br>Et deux mots de ta bouche arrestent sa
+              colère.</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE</div>
+            <p>. <br>S’il ne m’obéït point, quel comble a mon ennuy? <br>Et s’il peut m’obéir,
+              que dira-t’on de luy? <br>Souffrir un tel affront estant né Gentil-homme! <br>Soit
+              qu’il cède, ou résiste au feu qui le consomme, <br>Mon esprit ne peut qu’estre, ou
+              honteux, ou confus <br>De son trop de respect, ou d’un juste refus.</p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE.</div>
+            <p>Chimene est généreuse, &amp; quoy qu’interessée <br>Elle ne peut
+              souffrir vne lasche pensée! <br>Mais si jusque au jour de l’accommodement <br>Je
+              fais mon prisonnier de ce parfait amant, <br>Et que j’empesche ainsi l’effet de son
+              courage, <br>Ton esprit amoureux n’aura-il point d’ombrage?</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE.</div>
+            <p>Ah Madame! en ce cas je n’ay plus de soucy.</p>
+</div>
+        </section>
+        <section class="div" id="div-id16" data-type="scene">
+          <h2 class="div-head" id="head-id16">
+            <br>SCENE QUATRIESME. <br>L’INFANTE, CHIMENE, LEONOR, LE PAGE.</h2>
+          
+          <div class="sp">
+<div class="speaker">L’INFANTE.</div>
+            <p>Age, cherchez Rodrigue, &amp; l’amenez <br>icy.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE PAGE.</div>
+            <p>Le Comte de Gormas &amp; luy</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE</div>
+            <p>Bon Dieu! je tremble.</p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE.</div>
+            <p>Parlez</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE PAGE.</div>
+            <p>De ce Palais ils sont sortis ensemble</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE.</div>
+            <p>Seuls?</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE PAGE.</div>
+            <p>Seuls, &amp; qui sembloient tout bas se
+              quereller.</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE.</div>
+            <p>Sans doute ils sont aux mains, il n’en faut plus <br>parler:
+              <br>Madame, pardonnez à cette promptitude.</p>
+</div>
+          </section>
+        <section class="div" id="div-id17" data-type="scene">
+          <h2 class="div-head" id="head-id17">SCENE CINQUIESME. <br>L’INFANTE LEONOR.</h2>
+          <div class="sp">
+<div class="speaker">L’INFANTE.</div>
+            <p>Elas! que dans l’esprit je sens d’inquiétude! <br>Je pleure ses
+              mal-heurs, son amant me <br>ravit, <br>Mon repos m’abandonne, &amp; ma flame revit.
+              <br>Ce qui va séparer Rodrigue de Chimene <br>avec mon espoir fait renaistre ma
+              peine, <br>Et leur division que je vois à regret <br>Dans mon esprit charme jette
+              un plaisir secret.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LEONOR.</div>
+            <p>Cette haute vertu qui règne dans vostre ame <br>Se rend-elle si tost à cette lasche
+              flame?</p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE.</div>
+            <p>Ne la nomme point lasche à présent que chez moy <br>Pompeuse &amp; triomphante elle
+              me fait la loy. <br>Porte luy du respect puisque elle m’est si chère; <br>Ma vertu
+              la combat, mais malgré moy t’espère, <br>Et d’un si fol espoir mon cœur mal défendu
+              <br>Vole après un amant que Chimene a perdu.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LEONOR.</div>
+            <p>Vous laissez choir ainsi ce glorieux courage, <br>Et la raison chez vous perd ainsi
+              son usage?</p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE.</div>
+            <p>Ah! qu’avec peu d’effect on entend la raison, <br>Quand le cœur est atteint d’un si
+              charmant poison! <br>Alors que le malade aime sa maladie <br>Il ne peut plus
+              souffrir que l’on y remédie.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LEONOR.</div>
+            <p>Vostre espoir vous seduit, vostre mal vous est doux, <br>Mais tousjours ce Rodrigue
+              est indigne de vous.</p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE.</div>
+            <p>Je ne le sçay que trop, mais si ma vertu cède <br>Apprend comme l’amour flatte un
+              cœur qu’il possède. <br>Si Rodrigue une fois sort vainqueur du combat, <br>Si
+              dessous sa valeur ce grand guerrier s’abat, <br>Je puis en faire cas, je puis l’aimer
+              sans honte, <br>Que ne fera-t’il point s’il peut vaincre le Comte? <br>j’ose
+              m’imaginer qu’à ses moindres exploits <br>Les Royaumes entiers tomberont sous ses
+              loix, <br>Et mon amour flatteur desja me persuade <br>Que je le vois assis au trosne
+              de Grenade, <br>Les Mores subjuguez trembler en l’adorant, <br>L’Arragon recevoir ce
+              nouveau conquérant, <br>Le Portugal se rendre, &amp; ses nobles journées <br>Porter
+              de la les mers ses hautes destinées, <br>Au milieu de l’Afrique arborer ses
+              lauriers: <br>En fin tout ce qu’on dit des plus fameux guerriers, <br>Ie l’attends
+              de Rodrigue après cette victoire, <br>Et fais de son amour vn sujet de ma
+            gloire.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LEONOR.</div>
+            <p>Mais, Madame, voyez où vous portez son bras, <br>En suite d’un combat qui
+              peut-estre n’est pas.</p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE.</div>
+            <p>Rodrigue est offensé, le Comte a fait l’outragé, <br>Ils sont sortis ensemble, en
+              faut-il davantage?</p>
+</div>
+          <div class="sp">
+<div class="speaker">LEONOR.</div>
+            <p>Je veux que ce combat demeure pour certain, <br>Vostre esprit va t’il point bien
+              viste pour sa main?</p>
+</div>
+          <div class="sp">
+<div class="speaker">L’INFANTE.</div>
+            <p>Que veux-tu? je suis folle, &amp; mon esprit s’égare, <br>Mais c’est le moindre mal
+              que l’amour me prépare, <br>Vien dans mon cabinet consoler mes ennuis, <br>Et ne me
+              quitte point dans le trouble où je suis.</p>
+</div>
+        </section>
+        <section class="div" id="div-id18" data-type="scene">
+          <h2 class="div-head" id="head-id18">SIXIESME <br>LE ROY, D. ARIAS, D. SANCHE, D. ALONSE.</h2>
+          
+          <div class="sp">
+<div class="speaker">LE ROY.</div>
+            <p>Le Comte est donc si vain, &amp; si peut raisonnable! <br>Ose-t’il croire encor son
+              crime pardonnable?</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. ARIAS.</div>
+            <p>Je l’ay de vostre part long temps entretenu, j’ay fait mon pouvoir, Sire, &amp; n’ay
+              rien obtenu.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE ROY.</div>
+            <p>Justes Cieux! Ainsi donc un sujet téméraire <br>A si peu de respect, &amp; de soin
+              de me plaire! <br>
+              <br>Il offence Don Diegue, &amp; mesprise son Roy! <br>Au milieu de ma Cour il me
+              donne la loy! <br>Qu’il soit brave guerrier, qu’il soit grand Capitaine, <br>Je luy
+              rabatray bien cette humeur si hautaine, <br>Fust-il la valeur mesme, &amp; le Dieu
+              des combats, <br>Il verra ce que c’est que de n’obeir pas. <br>Je sçay trop comme
+              il faut domptercette insolence, <br>Je l’ay voulu d’abord traiter sans violence,
+              <br>Mais puis qu’il en abuse, allez des aujourd’huy, <br>Soit qu’il résiste, ou non,
+              vous asseurer de luy. <br>D. Alonse <br>r'entre.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. SANCHE.</div>
+            <p>Peut-estre un peu de temps le rendroit moins rebelle, <br>On l’a pris tout bouillant
+              encorde sa querelle, <br>Sire, dans la chaleur d’un premier mouvement <br>Un cœur si
+              généreux se rend malaisement; <br>On voit bien qu’on a tort, mais une ame si haute
+              <br>N'est pas sitost réduite à confesser sa faute.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE ROY.</div>
+            <p>Don Sanche, taisez-vous, &amp; soyez averty <br>Qu'on se rend criminel à prendre
+              son party,</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. SANCHE.</div>
+            <p>T'obéïs, &amp; me tais, mais de grâce encor Sire, <br>Deux mots en sa
+            défense.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE ROY.</div>
+            <p>Et que pourrez-vous dire?</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. SANCHE.</div>
+            <p>Qu'une ame accoustumée aux grandes actions <br>Ne se peut abaisser à des
+              submissions: <br>Elle n’en conçoit point qui s’expliquent sans honte, <br>Et c’est
+              contre ce mot qu’a résisté le Comte, <br>Il trouue en son devoir un peu trop de
+              rigueur, <br>Et vous obéiroit s’il avoit moins de cœur. <br>Commandez que son bras
+              nourry dans les alarmes <br>Répare cette injure à la pointe des armes, <br>Il
+              satisfera, Sire, &amp; vienne qui voudra, <br>Attendant qu’il l’ait sceu voicy qui
+              respondra.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE ROY.</div>
+            <p>Vous perdez le respect, mais je pardonne à l’aagé, <br>Et j’estime l’ardeur en un
+              jeune courage; <br>Vn Roy dont la prudence a de meilleurs objets <br>Est meilleur
+              ménager du sang de ses subjets, <br>Ie veille pour les miens, mes soucis les
+              conservent, <br>Comme le chef a soin des membres qui le seruent: <br>Ainsi vostre
+              raison n’est pas raison pour moy; <br>Vous parlez en soldat, je dois agir en Roy,
+              <br>Et quoy qu’il faille dire, &amp; quoy qu’il veuille croire, <br>Le Comte à
+              m’obeïr ne peut perdre sa gloire. <br>D’ailleurs l’affront me touche, il a perdu
+              d’honneur <br>Celuy que de mon fils j’ay fait le Gouverneur, <br>Et par ce trait
+              hardy d’une insolence extreme <br>Il s’est pris à mon choix, il s’est pris à
+              moy-mesme. <br>C’est moy qu’il satisfait en réparant ce tort. <br>N’en parlons plus.
+              Au reste on nous menace fort, <br>Sur un advis receu je crains une surprise.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. ARIAS.</div>
+            <p>Les Mores contre vous font-ils quelque entreprise? <br>S’osent il préparer à des
+              efforts nouveaux?</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE ROY.</div>
+            <p>Vers la bouche du fleuve on a veu leurs vaisseaux, <br>Et vous n’ignorez pas qu’avec
+              fort peu de peine <br>Un flux de pleine mer jusqu’icy les améne.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. ARIAS.</div>
+            <p>Tant de combats perdus leur ont osté le cœur <br>D'attaquer désormais un si
+              puissant vainqueur.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE ROY.</div>
+            <p>N’importe, ils ne sçauroient qu’avec jalousie <br>Voir mon sceptre aujourd’huy
+              régir l’Andalousie, <br>Et ce pays si beau que j’ay conquis sur eux <br>Réveille à
+              tous momens leurs desseins généreux: <br>C’est l’unique raison qui m’a fait dans
+              Seuille <br>Placer depuis dix ans le trosne de Castille, <br>Pour les voir de plus
+              près, &amp; d’vn ordre plus prompt <br>Renverser aussi tost ce qu’ils
+              entreprendront.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. ARIAS.</div>
+            <p>Sire, ils ont trop appris aux despens de leurs testes <br>Combien vostre présence
+              asseure vos conquestes: <br>Vous n’avez rien à craindre.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE ROY.</div>
+            <p>Et rien à négliger, <br>Le trop de confiance attire le danger, <br>Et le mesme
+              ennemy que l’on vient de destruire, <br>S’il sçait prendre son temps, est capable de
+              nuire. <br>Toutefois j’aurois tort de jetter dans les cœurs D. Alonse <br>revient.
+              L’advis estant mal seur, de Paniques terreurs, <br>L’effroy que produiroit cette
+              alarme inutile <br>Dans la nuit qui survient troubleroit trop la ville:
+              <br>Puisqu’on fait bonne garde aux murs &amp; sur le port. <br>Il suffit pour ce
+              soir.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. ALONSE.</div>
+            <p>Sire, le Comte est mort, <br>
+              <br>Don Diegue par son fils a vangé son offence.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE ROY.</div>
+            <p>Dès que j’ay sceu l’affront, j’ay preveu la vengeance, <br>Et t’ay voulu dès lors
+              prévenir ce malheur.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. ALONSE.</div>
+            <p>Chimene à vos genoux apporte sa douleur, <br>Elle vient toute en pleurs vous
+              demander justice.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE ROY.</div>
+            <p>Bien qu’à ses deplaisirs mon ame compatisse, <br>Ce que le Comte a fait semble
+              avoir mérité <br>Ce juste chastiment de sa témérité. <br>Quelque juste pourtant
+              que puisse estre sa peine, <br>Je ne puis sans regret perdre un tel Capitaine;;
+              <br>Après un long service à mon Estat rendu, <br>Après son sang pour moy mille fois
+              répandu, <br>A quelques sentimens que son orgueil m’oblige, <br>Sa perte
+              m’affoiblt, &amp; son trépas m’afflige,</p>
+</div>
+        </section>
+        <section class="div" id="div-id19" data-type="scene">
+          <h2 class="div-head" id="head-id19">SCENE SEPTIESME LE ROY, D. DIEGUE, CHIMENE, D. SANCHE, D. ARIAS, D. ALONSE.</h2>
+          <div class="sp">
+<div class="speaker">CHIMENE.</div>
+            <p>Sire, Sire, Justice.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE</div>
+            <p>Ah! Sire, escoutez nous.</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE.</div>
+            <p>Je me jette a vos pieds.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE.</div>
+            <p>J'embrasse vos genoux.</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE.</div>
+            <p>Je demande justice.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE.</div>
+            <p>Entendez ma défense.</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE.</div>
+            <p>Vangez moy d’une mort</p>
+</div>
+          <div class="sp">
+            <div class="speaker">D. DIEGUE</div>
+            <p>Qui punit l'insolence.</p>
+          </div>
+          <div class="sp">
+<div class="speaker">CHIMENE.</div>
+            <p>Rodrigue, Sire.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE.</div>
+            <p>A fait un coup d’homme de bien.</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE.</div>
+            <p>Il a tué mon père.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE</div>
+            <p>Il a vangé le sien.</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE.</div>
+            <p>Au sang de ses sujets un Roy doit la justice.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE.</div>
+            <p>Une vengeance juste est sans peur du supplice.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE ROY.</div>
+            <p>Levez-vous l’un &amp; l’autre, &amp; parlez à loisir. <br>Chimene,
+              je prends part à vostre déplaisir, <br>D'une égale douleur je sens mon ame
+              atteinte, <br>Vous parlerez après, ne troublez pas sa plainte.</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE.</div>
+            <p>Sire, mon père est mort, mes yeux ont veu son sans <br>Couler à
+              gros bouillons de son généreux flanc, <br>Ce sang qui tant de fois garantit vos
+              murailles, <br>Ce sang qui tant de fois vous gaigna des batailles, <br>Ce sang qui
+              tout sorty fums encor de couroux <br>De se voir répandu pour d’autres que pour vous,
+              <br>Qu'au milieu des hazards n’osoit verser la guerre. <br>Rodrigue en vostre Cour
+              vient d’en couvrir la terre, <br>Et pour son coup d’essay son indigne attentat
+              <br>D'un si ferme soustien a privé vostre Estat, <br>De vos meilleurs soldats
+              abbatu l’asseurance, <br>Et de vos ennemis relevé l’espérance. <br>j’arrivay sur le
+              lieu sans force &amp; sans couleur, <br>Je le trouuay sans vie. Excusez ma douleur, <br>
+              <br>Sire, la voix me manque à ce recit funeste, <br>Mes pleurs &amp; mes soupirs
+              vous diront mieux le <br>reste.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE ROY.</div>
+            <p>Pren courage, ma fille, &amp; sçache qu’aujourd’huy <br>Ton Roy te
+              veut servir de père au lieu de luy.</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE.</div>
+            <p>Sire, de trop d’honneur ma misère est suivie. <br>j’arrivay donc
+              sans force, &amp; le trouvay sans vie, <br>Il ne me parla point, mais pour mieux
+              m’emouvorr <br>Son sang sur la poussière escrivoit mon devoir, <br>Ou plutost sa
+              valeur en cet estat reduite <br>Me parloit par sa playe, &amp; hastoit ma poursuite,
+              <br>Et pour se faire entendre au plus juste des Rois <br>Par cette triste bouche
+              elle empruntoit ma voix. <br>Sire, ne souffrez pas que sous vostre puissance
+              <br>Règne devant vos yeux vne telle licence, <br>Que les plus valeureux avec
+              impunité <br>Soient exposez aux coups de la témérité, <br>Qu'un jeune audacieux
+              triomphe de leur gloire, <br>Se baigne dans leur sang, &amp; brave leur mémoire,
+              <br>Vn si vaillant guerrier qu’on vient de vous ravir <br>Esteint, s’il n’est
+              vangé, l’ardeur de vous servir. <br>En fin mon père est mort, j’en demande
+              vangeance, <br>Plus pour vostre interest que pour mon allégeance, <br>
+              <br>Vous perdez en la mort d’vn homme de son rang <br>Vangez la par vne autre, &amp;
+              le sang par le sang <br>Sacrifiez Don Diegue, &amp; toute sa famille, <br>A vous, à
+              vostre peuple, à toute la Castille, <br>Le Soleil qui voit tout ne voit rien sous
+              les Cieux <br>Qui vous puissé payer un sang si précieux.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE ROY.</div>
+            <p>Don Diegue, respondez.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. DIEGUE.</div>
+            <p>Qu'on est digne d’enuie <br>Quand avec la force on perd aussi la
+              vie, <br>Sire, &amp; que l’aage apporte aux hommes généreux <br>avec sa foiblesse un
+              destin malheureux! <br>Moy dont les longs travaux ont acquis tant de gloire, <br>Moy
+              que iadis par tout a suivy la victoire, <br>Je me vois aujourd’huy pour avoir trop
+              vescu <br>Receuoir un affront, &amp; demeurer vaincu. <br>Ce que n’a peu jamais
+              combat, siège, embuscade, <br>Ce que n’a peu jamais Arragon, ny Grenade, <br>Ny tous
+              vos ennemis, ny tous mes enuieux, <br>L’orgueil dans vostre Cour la fait presque à
+              vos <br>yeux, et souillé sans respect l’honneur de ma vieillesse, <br>Avantagé de
+              l’aage, &amp; fort de ma foiblesse. <br>Sire, ainsi ces cheveux blanchis sous le
+              harnois, <br>Ce sang pour vous servir prodigué tant de fois, <br>Ce bras jadis
+              l’effroy d’une armée ennemie, <br>Descendoient au tombeau tous chargez d’infamie,
+              <br>Si je n’eusse produit un fils digne de moy, <br>Digne de son pays, &amp; digne
+              de son Roy. <br>Il m’a presté sa main, il a tué le Comte, <br>Il m’a rendu
+              l’honneur, il a lavé ma honte. <br>Si monstrer du courage &amp; du ressentiment,
+              <br>Si vanger un souflet mérite un chastiment, <br>Sur moy seul doit tomber l’esclat
+              de la tempeste: <br>Quand le bras a failly l’on en punit la teste; <br>Du crime
+              glorieux qui cause nos debats, <br>Sire, j’en suis la teste, il n’en est que le bras,
+              <br>Si Chimene se plaint qu’il a tué son pere, <br>Il ne l’eust jamais fait, si je
+              l’eusse peu faire. <br>Immolez donc ce chef que les ans vont rauir, <br>Et conservez
+              pour vous le bras qui peut servir, <br>Aux despens de mon sang satisfaites Chimene,
+              <br>Je n’y résiste point, je consens à ma peine, <br>Et loin de murmurer d’un
+              injuste decret <br>Mourant sans deshonneur je mourray sans regret.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE ROY.</div>
+            <p>L’affaire est d’importance, &amp; bien considerée <br>Mérite en
+              plein conseil d’estre délibérée. <br>Don Sanche remettez Chimene en sa maison,
+              <br>Don Diegue aura ma Cour &amp; sa foy pour prison, <br>Qu'on me cherche son fils.
+              je vous feray justice.</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE.</div>
+            <p>Il est juste, grand Roy, qu’un meurtrier périsse.</p>
+</div>
+          <div class="sp">
+<div class="speaker">LE ROY.</div>
+            <p>Pren du repos, ma fille, &amp; calme tes douleurs.</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE.</div>
+            <p>M'ordonner du repos, c’est croistre mes malheurs.</p>
+</div>
+        </section>
+      </section>
+      <section class="div" id="div-id20" data-type="act">
+
+        <h2 class="div-head" id="head-id20">FIN DU SECOND ACTE.</h2>
+      </section>
+      <section class="div" id="div-id21" data-type="act">
+
+        <h2 class="div-head" id="head-id21">ACTE III</h2>
+        <section class="div" id="div-id22" data-type="scene">
+          <h2 class="div-head" id="head-id22">SCENE PREMIERE. D. RODRIGUE, ELVIRE.</h2>
+          <div class="sp">
+<div class="speaker">ELVIRE.</div>
+            <p>Rodrigue, qu’as-tu fait? où viens tu misérable?</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE.</div>
+            <p>
+              <br>Suivre le triste cours de mon sort déplorable.</p>
+</div>
+          <div class="sp">
+<div class="speaker">ELVIRE.</div>
+            <p>Où prens tu cette audace &amp; ce nouvel orgueil <br>De paroistre en des lieux que
+              tu remplis de deuil? <br>Quoy? viens- tu jusqu’icy braver l’ombre du Comte? <br>Ne
+              las-tu pas tue?</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE.</div>
+            <p>Mon honneur de ma main a voulu cet effort. <br>Sa vie estoit ma honte,</p>
+</div>
+          <div class="sp">
+<div class="speaker">ELVIRE.</div>
+            <p>Mais chercher ton asile en la maison du mort! <br>jamais un meurtrier en fit-il son
+              refuge?</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE.</div>
+            <p>Jamais un meurtrier s’offrit-il à son juge? <br>Ne me regarde plus d’un visage
+              estonné, <br>Je cherche le trespas après l’avoir donné, <br>Mon juge est mon
+              amour, mon juge est ma Chimene <br>Je mérite la mort de mériter sa haine, <br>Et
+              j’en viens receuoir comme un bien souverain, <br>Et l’arrest de sa bouche, &amp; le
+              coup de sa main.</p>
+</div>
+          <div class="sp">
+<div class="speaker">ELVIRE.</div>
+            <p>Fuy plutost de ses yeux, fuy de sa violence, <br>A ses premiers transports desrobe
+              ta présence; <br>Va, ne t’expose point aux premiers mouvemens <br>Que poussera
+              l’ardeur de ses ressentimens.</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. RODRIGUE.</div>
+            <p>Non, non, ce cher objet à qui j’ay peu déplaire <br>Ne peut pour mon supplice
+              avoir trop de colère, <br>Et d’un heur sans pareil je me verray combler <br>St pour
+              mourir plutost je la puis redoubler.</p>
+</div>
+          <div class="sp">
+<div class="speaker">ELVIRE.</div>
+            <p>Chimene est au Palais de pleurs toute baignée, <br>Et n’en reviendra point que bien
+              accompagnée: <br>Rodrigue, fuy de grâce, oste moy de soucy, <br>Que ne dira-t’on
+              point si l’on te voit icy? <br>Veux-tu qu’un médisant l’accuse en sa misère
+              <br>D’avoir receu chez soy l’assassin de son père? <br>Elle va revenir, elle vient,
+              je la voy. <br>ne cache Du moins pour son honneur, Rodrigue, cache toy.</p>
+</div>
+        </section>
+        <section class="div" id="div-id23" data-type="scene">
+          <h2 class="div-head" id="head-id23">SCENE SECONDE D. SANCHE, CHIMENE, ELVIRE,</h2>
+          <div class="sp">
+<div class="speaker">D. SANCHE.</div>
+            <p>Ouy, Madame, il vous faut de sanglantes victimes, <br>Vostre colère est juste, &amp;
+              vos pleurs légitimes <br>Et je n’entreprends pas à force de parler, ny de vous
+              adoucir, ny de vous consoler. <br>Mais si de vous servir je puis estre capable,
+              <br>Employez mon espée à punir le coupable, <br>Employez mon amour à vanger cette
+              mort, <br>Sous vos commandemens mon bras sera trop fort.</p>
+</div>
+          <div class="sp">
+<div class="speaker">CHIMENE.</div>
+            <p>Malheureuse!</p>
+</div>
+          <div class="sp">
+<div class="speaker">D. SANCHE.</div>
+            <p>
+              <br>Madame, acceptez mon service.</p>
+</div>
+        </section>
+      </section>
+    </article>
+</div>
+</div></main></body>
+</html>
